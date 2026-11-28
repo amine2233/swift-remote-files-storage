@@ -1,0 +1,6 @@
+[tools]
+mint = "0.17.5"
+swiftlint = "0.57.1"
+
+[tool_alias]
+mint = "asdf:https://github.com/amine2233/asdf-mint.git"

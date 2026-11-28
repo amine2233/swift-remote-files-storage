@@ -1,0 +1,27 @@
+# Agent OS Standards Index
+
+swift:
+  argument-label-vocabulary:
+    description: Shared argument labels across storage ops (key, path, into, data, acl) so backends stay consistent
+  dual-sync-async-protocol:
+    description: Protocols declare both throws and async throws variants for every operation; implementers provide each natively
+  empty-enum-namespaces:
+    description: Empty public enums (Factory, EnvironmentVariables) as extension points for backend modules (Dependency Inversion)
+  env-var-statics:
+    description: Exposing environment variables as static let on EnvironmentVariables extensions, snapshotted at type load
+  error-sendable:
+    description: Every Error type must also conform to Sendable so it propagates safely through sync and async throws
+  error-struct-factory:
+    description: Struct errors with internal init and a public static .error(...) factory for readable throw sites
+  factory-env-fallback:
+    description: Factory methods take all config as optional params, fall back to EnvironmentVariables, throw RemoteStorageError.missingOption when missing
+  internal-impl-public-factory:
+    description: Storage backends are internal; public access is only via factory methods returning the protocol type
+  protocol-default-args:
+    description: Protocol requirements carry no default values; defaults live in a protocol extension that forwards to the requirement
+  protocol-sendable:
+    description: Every public protocol declares Sendable; retroactive @unchecked Sendable only for third-party types at module boundaries
+  swift-testing:
+    description: New unit/integration tests use Swift Testing (@Test/#expect); XCTest only for performance and UI tests
+  test-file-organization:
+    description: One test file per type under test named `<TypeName>Tests.swift` with a single top-level @Suite

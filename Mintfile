@@ -1,0 +1,2 @@
+ssh://git@gitlab.com/intech-consulting-app/shared/executor.git@0.22.2
+ssh://git@gitlab.com/intech-consulting-app/shared/gitlab-cli.git@2.0.0

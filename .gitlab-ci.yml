@@ -1,0 +1,21 @@
+include:
+  # 1: include the component
+  - component: $CI_SERVER_FQDN/intech-consulting-app/dev-tools/swift-spm/gitlab-ci-spm@1
+    # 2: set/override component inputs
+    inputs:
+      executor-image: "registry.gitlab.com/intech-consulting-app/shared/executor:latest"
+      enable-check-merge-request-title: true
+  - component: $CI_SERVER_FQDN/intech-consulting-app/dev-tools/swift-spm/gitlab-ci-spm-semantic-release@1
+    inputs:
+      disable-release: false # ⚠ this is only an example
+      enable-changelog: true # ⚠ this is only an example
+  - component: $CI_SERVER_FQDN/intech-consulting-app/dev-tools/swift-spm/gitlab-ci-spm-pages@1
+    inputs:
+      hosting-base-path: "swift-packages/$CI_PROJECT_NAME" # ⚠ this is only an example
+
+swiftspm-test-linux:
+  parallel:
+    matrix:
+      - SWIFT:
+          - "6.0"
+          - "6.1"

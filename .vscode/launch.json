@@ -1,0 +1,24 @@
+{
+  "configurations": [
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:remote-files-storage}",
+      "name": "Debug demo",
+      "target": "demo",
+      "configuration": "debug",
+      "preLaunchTask": "swift: Build Debug demo"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:remote-files-storage}",
+      "name": "Release demo",
+      "target": "demo",
+      "configuration": "release",
+      "preLaunchTask": "swift: Build Release demo"
+    }
+  ]
+}
