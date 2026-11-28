@@ -9,13 +9,13 @@ Add this package to your `Package.swift`:
 ```swift
 dependencies: [
     .package(
-        url: "https://gitlab.com/intech-consulting-app/swift-packages/remote-files-storage.git", from: "2.0.0"
+        url: "https://github.com/amine2233/swift-remote-files-storage.git", from: "1.0.0"
     )
 ],
 targets: [
     .target(name: "App", dependencies: [
-        .product(name: "RemoteFilesStorage", package: "remote-files-storage"),
-        .product(name: "RemoteFilesStorageAWSS3", package: "remote-files-storage"),
+        .product(name: "RemoteFilesStorage", package: "swift-remote-files-storage"),
+        .product(name: "RemoteFilesStorageAWSS3", package: "swift-remote-files-storage"),
     ])
 ]
 ```
@@ -188,20 +188,29 @@ make functional_test
 
 ## Development
 
+Tooling is pinned in `mise.toml`; the `Makefile` targets are thin wrappers around `mise run <task>`.
+
 ```bash
+mise install            # install assay + executor
 make build              # swift build
-make test               # swift test with coverage
+make test               # swift test
+make test_coverage      # swift test with a coverage report
+make test_ios           # tests on an iPhone simulator
+make build_platforms    # build for iOS, tvOS, watchOS and macOS
 make format             # format code
 make check_format       # format + verify no changes
-make check_code         # swiftlint
+make lint               # code + documentation lint
 make functional_test    # run functional tests against S3
 ```
 
-Bootstrap on a fresh checkout:
+## CI / Release
 
-```bash
-make mint_bootstrap
-```
+GitHub Actions reuse the shared workflows from [`amine2233/ci-shared`](https://github.com/amine2233/ci-shared):
+
+- `ci.yml`: lint and PR title check (pull requests), tests on macOS and Linux, iOS simulator tests and Apple platform builds.
+- `pages.yml`: DocC published to GitHub Pages.
+- `release.yml`: semantic release from Conventional Commits (tag, GitHub release, `CHANGELOG.md`).
+
 ## Links
 
 - [How to Set Up Access Credentials for Your AWS S3 Buckets](https://www.linkedin.com/pulse/how-set-up-access-credentials-your-aws-s3-buckets-joy-oluebube-joel-yrfte)

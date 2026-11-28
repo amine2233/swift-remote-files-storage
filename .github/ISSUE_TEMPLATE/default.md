@@ -1,3 +1,8 @@
+---
+name: Default
+about: Describe a need or a problem
+---
+
 ## Description
 
 As `<Persona>`
@@ -11,11 +16,3 @@ so that `<why?>`
 <!--
 Change impact with other feature, ...
 -->
-
----
-
-<!-- required -->
-/weight 1
-/milestone %"0.0.0"
-/cc @amine2233
-/assign @amine2233

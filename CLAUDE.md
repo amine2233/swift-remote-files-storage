@@ -32,16 +32,18 @@ When adding a new storage backend, mirror the AWS target: keep the implementatio
 
 ## Common Commands
 
-Most tooling runs through `mise` + `mint` + the internal `executor` CLI. The `Makefile` is the entry point.
+All tooling is pinned in `mise.toml` (`assay` for format/lint, `executor` for coverage, docs and release). Every CI step is a `mise run <task>`; the `Makefile` targets are thin wrappers around those tasks.
 
 ```bash
 make build              # swift build
-make test               # swift test --enable-code-coverage + executor reports
-make format             # executor format .
-make check_format       # format then `git diff --exit-code` (what CI runs)
-make check_code         # swiftlint via executor
-make check_documentation
-make build_documentation HOSTING_BASE_PATH=...   # DocC
+make test               # mise run test (swift test)
+make test_coverage      # mise run test-coverage (executor reports, macOS only)
+make test_ios           # mise run test-ios (first available iPhone simulator)
+make build_platforms    # mise run build-platforms (iOS, tvOS, watchOS, macOS)
+make format             # mise run format (assay format .)
+make check_format       # format then `git diff --exit-code`
+make lint               # mise run lint (assay linter code + documentation)
+make build_documentation HOSTING_BASE_PATH=...   # DocC into ./public
 make build_linux / test_linux                    # same on swift:latest Docker image
 ```
 
@@ -54,7 +56,7 @@ swift test --filter RemoteFilesStorageTests.testExample   # single test
 swift run demo sc ls --bucket my-bucket --region us-west-2
 ```
 
-Bootstrap on a fresh checkout: `make mint_bootstrap` (runs `mise install` then `mint bootstrap` from `Mintfile`). `mise.toml` pins `mint 0.17.5` and `swiftlint 0.57.1`.
+Bootstrap on a fresh checkout: `mise install` (or `make mise_install`). Soto does not build for visionOS, so `build-platforms` skips it.
 
 ## Testing
 
@@ -62,4 +64,4 @@ Bootstrap on a fresh checkout: `make mint_bootstrap` (runs `mise install` then `
 
 ## CI / Release
 
-`.gitlab-ci.yml` pulls shared GitLab CI components (`gitlab-ci-spm`, `gitlab-ci-spm-semantic-release`, `gitlab-ci-spm-pages`) and runs the Linux matrix on Swift 6.0 and 6.1. MR titles are checked (must follow Conventional Commits). Releases are driven by `releaserc.yml` + `bumpversion.sh`, which rewrites the `from: "x.y.z"` line in `README.md` — bump that version there when preparing a release-related change.
+GitHub Actions in `.github/workflows/` call the reusable workflows of `amine2233/ci-shared` (pinned to a tag, bumped by Dependabot): `ci.yml` (lint + PR title check on pull requests, `mise run test` on macOS and Linux, plus an `apple-platforms` job running `test-ios` and `build-platforms`), `pages.yml` (DocC to GitHub Pages) and `release.yml` (semantic release). Never put build/test commands in workflow YAML — change the `mise.toml` task body instead, and keep task names stable. PR titles must follow Conventional Commits. Releases are driven by `releaserc.yml` + `bumpversion.sh`, which rewrites the `from: "x.y.z"` line in `README.md` — bump that version there when preparing a release-related change.
