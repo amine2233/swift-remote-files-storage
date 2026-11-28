@@ -19,3 +19,6 @@ Example/Derived/
 /public
 *.doccarchive
 app*.log
+Combined.doccarchive
+DerivedData
+.swiftpm

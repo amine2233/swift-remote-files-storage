@@ -129,7 +129,7 @@ arg <platform> help="The default platform" default="macOS" {
     choices "iOS" "macOS"
 }
 flag "--hosting-base-path <hosting-base-path>" help="Hosting base path" default="" env="HOSTING_BASE_PATH"
-flag "--main-library-name <main-library-name>" help="The main package library" default="RemoteFilesStorage" env="MAIN_LIBRARY_NAME"
+flag "--main-library-name <main-library-name>" help="The main package library" default="swift-remote-files-storage-Package" env="MAIN_LIBRARY_NAME"
 flag "--serve" help="Start a Python HTTP server after building"
 '''
 run = '''
