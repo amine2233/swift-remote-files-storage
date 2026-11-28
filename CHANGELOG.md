@@ -1,3 +1,6 @@
+# 1.0.0 (2026-11-28)
+
+
 # [2.0.0](https://gitlab.com/intech-consulting-app/swift-packages/remote-files-storage/compare/1.0.3...2.0.0) (2026-04-20)
 
 
