@@ -9,7 +9,7 @@ Add this package to your `Package.swift`:
 ```swift
 dependencies: [
     .package(
-        url: "https://github.com/amine2233/swift-remote-files-storage.git", from: "1.0.0"
+        url: "https://github.com/amine2233/swift-remote-files-storage.git", from: "1.0.1"
     )
 ],
 targets: [
