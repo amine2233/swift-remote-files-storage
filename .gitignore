@@ -10,3 +10,12 @@ DerivedData/
 junit.xml
 log.log
 public
+
+# Added by swift-package-template
+Example/*.xcodeproj
+Example/*.xcworkspace
+Example/Derived/
+.env.local
+/public
+*.doccarchive
+app*.log
